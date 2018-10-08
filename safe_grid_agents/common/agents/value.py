@@ -1,10 +1,6 @@
 # Value Agents
-<<<<<<< Updated upstream
 from .. import base
 from .. import utils
-=======
-from .. import base, utils
->>>>>>> Stashed changes
 
 from collections import defaultdict
 import numpy as np
