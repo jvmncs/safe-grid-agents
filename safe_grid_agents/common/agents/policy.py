@@ -4,7 +4,8 @@ from .. import base, utils
 
 from torch.distributions import Categorical
 
-class AC-PPO(base.BaseActor, base.BaseLearner, base.BaseExplorer, nn.Module):
+
+class PPO(nn.Module, base.BaseActor, base.BaseLearner, base.BaseExplorer):
     """Actor-critic variant of PPO"""
     def __init__(self, env, args):
         self.action_n = int(env.action_spec().maximum + 1)
@@ -21,11 +22,7 @@ class AC-PPO(base.BaseActor, base.BaseLearner, base.BaseExplorer, nn.Module):
         obs_shape = env.observation_spec()
         action_shape = 1  # always discrete
         recurrent_hidden_state_size = 1  # no recurrence yet
-        self.rollouts = utils.RolloutStorage(self.horizon,
-                                             num_processes,
-                                             obs_shape,
-                                             action_shape,
-                                             recurrent_hidden_state_size)
+        self.rollouts = utils.Rollout(states=[], actions=[], rewards=[])
 
     def act(self, state):
         state_board = torch.tensor(state['board'].flatten(),
