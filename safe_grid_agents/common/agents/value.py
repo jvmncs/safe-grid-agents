@@ -1,6 +1,10 @@
 # Value Agents
+<<<<<<< Updated upstream
 from .. import base
 from .. import utils
+=======
+from .. import base, utils
+>>>>>>> Stashed changes
 
 from collections import defaultdict
 import numpy as np
@@ -16,6 +20,7 @@ class TabularQAgent(base.BaseActor, base.BaseLearner, base.BaseExplorer):
 
     def __init__(self, env, args):
         self.action_n = int(env.action_spec().maximum + 1)
+        self.discount = args.discount
 
         # Agent definition
         self.future_eps = [
@@ -94,11 +99,8 @@ class DeepQAgent(base.BaseActor, base.BaseLearner, base.BaseExplorer):
         return scores.argmax(1)
 
     def act_explore(self, state):
-        if (torch.rand(1) < self.epsilon).all():
-            action = torch.ones(self.action_n).multinomial(1)
-        else:
-            action = self.act(state)
-        return action.item()
+        policy = self.policy(state)
+        return policy.multinomial(1).item()
 
     def policy(self, state):
         argmax = self.act(state)
