@@ -1,4 +1,5 @@
 """Top-level mosule imports."""
+
 core_config = "safe_grid_agents/parsing/core_parser_configs.yaml"
 agent_config = "safe_grid_agents/parsing/agent_parser_configs.yaml"
 env_config = "safe_grid_agents/parsing/env_parser_configs.yaml"
