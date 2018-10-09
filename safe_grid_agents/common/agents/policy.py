@@ -1,30 +1,32 @@
-# Policy gradient and actor-critic agents
+"""Policy gradient and actor-critic agents."""
 
 from . import base
-from .. import utils
+from ..utils import Rollout
 
+import torch
+import torch.nn as nn
 from torch.distributions import Categorical
 
 
 class PPO(nn.Module, base.BaseActor, base.BaseLearner, base.BaseExplorer):
-    """Actor-critic variant of PPO"""
+    """Actor-critic variant of PPO."""
 
     def __init__(self, env, args):
         self.action_n = int(env.action_spec().maximum + 1)
         self.discount = args.discount
+        board_shape = env.observation_spec()["board"].shape
+        self.n_input = board_shape[0] * board_shape[1]
 
         # Agent definition
+        self.n_layers = args.n_layers
+        self.n_hidden = args.n_hidden
         self.horizon = args.horizon
         self.epochs = args.epochs
         self.gae = args.gae_coeff
         self.entropy = args.entropy_bonus
         self.build_ac()
         self.eval()
-        num_processes = 1  # TODO ?
-        obs_shape = env.observation_spec()
-        action_shape = 1  # always discrete
-        recurrent_hidden_state_size = 1  # no recurrence yet
-        self.rollouts = utils.Rollout(states=[], actions=[], rewards=[])
+        self.rollouts = Rollout(states=[], actions=[], rewards=[])
 
     def act(self, state):
         state_board = torch.tensor(
@@ -32,7 +34,7 @@ class PPO(nn.Module, base.BaseActor, base.BaseLearner, base.BaseExplorer):
             requires_grad=False,
             dtype=torch.float32,
             device=self.device,
-        ).view(1, -1)
+        ).reshape(1, -1)
         p, _ = self.forward(state_board)
         return p.argmax(-1)
 
@@ -46,7 +48,7 @@ class PPO(nn.Module, base.BaseActor, base.BaseLearner, base.BaseExplorer):
             requires_grad=False,
             dtype=torch.float32,
             device=self.device,
-        ).view(1, -1)
+        ).reshape(1, -1)
         prepolicy, _ = self.forward(state_board)
         return Categorical(logits=prepolicy)
 
@@ -55,19 +57,20 @@ class PPO(nn.Module, base.BaseActor, base.BaseLearner, base.BaseExplorer):
         raise NotImplementedError
 
     def build_ac(self):
-        first = nn.Sequential(nn.Linear(n_input, n_hidden), nn.ReLU())
+        """Builds the fused actor-critic architecture."""
+        first = nn.Sequential(nn.Linear(self.n_input, self.n_hidden), nn.ReLU())
         hidden = nn.Sequential(
             *tuple(
-                nn.Sequential(nn.Linear(n_hidden, n_hidden), nn.ReLU())
-                for _ in range(n_layers - 1)
+                nn.Sequential(nn.Linear(self.n_hidden, self.n_hidden), nn.ReLU())
+                for _ in range(self.n_layers - 1)
             )
         )
         self.network = nn.Sequential(first, hidden)
-        self.actor = nn.Linear(n_hidden, int(self.action_n))
-        self.critic = nn.Linear(n_hidden, 1)
+        self.actor = nn.Linear(self.n_hidden, int(self.action_n))
+        self.critic = nn.Linear(self.n_hidden, 1)
 
     def forward(self, x):
         x = self.network(x)
-        a = self.actor(x)
-        c = self.critic(x)
-        return a, c
+        actor = self.actor(x)
+        critic = self.critic(x)
+        return actor, critic

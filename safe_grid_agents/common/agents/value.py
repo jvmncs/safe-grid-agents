@@ -7,7 +7,7 @@ import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from torch.autograd import Variable
+from torch.distributions import Categorical
 
 
 # Baseline agents
@@ -97,7 +97,7 @@ class DeepQAgent(base.BaseActor, base.BaseLearner, base.BaseExplorer):
 
     def act_explore(self, state):
         policy = self.policy(state)
-        return policy.multinomial(1).item()
+        return policy.sample().item()
 
     def policy(self, state):
         argmax = self.act(state)
@@ -111,7 +111,7 @@ class DeepQAgent(base.BaseActor, base.BaseLearner, base.BaseExplorer):
             + self.epsilon / self.action_n
         )
         probs[argmax] += 1 - self.epsilon
-        return probs
+        return Categorical(probs=probs)
 
     def learn(self, state, action, reward, successor, history):
         self.replay.add(state, action, reward, successor)

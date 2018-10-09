@@ -14,6 +14,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     # Create logging directory
+    # The try/except is there in case log_dir is None,
+    # in which case we use the TensorboardX default
     try:
         if not os.path.exists(args.log_dir):
             os.makedirs(args.log_dir, exist_ok=True)
