@@ -57,6 +57,10 @@ deep-q:
     type: int
     default: 0
     help: "If using CUDA, which device to use for DQN in PyTorch (default: 0)"
+  log-gradients:
+    alias: lg
+    action: store_true
+    help: "Log gradients to a Tensorboard histogram (default: False)"
 ppo-ac:
   lr: *learnrate
   horizon:

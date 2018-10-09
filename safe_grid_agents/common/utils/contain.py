@@ -4,11 +4,12 @@ import numpy as np
 import collections
 
 
-Rollout = namedtuple("Rollout", ["states", "actions", "rewards"])
+Rollout = collections.namedtuple("Rollout", ["states", "actions", "rewards"])
 
 
 class ReplayBuffer(object):
     """A buffer to hold past "experiences" for DQN."""
+
     def __init__(self, capacity):
         self.capacity = capacity
         self._buffer = collections.deque(maxlen=capacity)
