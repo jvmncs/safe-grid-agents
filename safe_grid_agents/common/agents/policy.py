@@ -57,7 +57,7 @@ class PPO(nn.Module, base.BaseActor, base.BaseLearner, base.BaseExplorer):
         raise NotImplementedError
 
     def build_ac(self):
-        """Builds the fused actor-critic architecture."""
+        """Build the fused actor-critic architecture."""
         first = nn.Sequential(nn.Linear(self.n_input, self.n_hidden), nn.ReLU())
         hidden = nn.Sequential(
             *tuple(
