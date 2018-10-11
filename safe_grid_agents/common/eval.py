@@ -13,6 +13,7 @@ def default_eval(agent, env, eval_history, args):
     episode = 0
     t = 0
     (step_type, reward, discount, state), done = env.reset(), False
+    board = state["board"]
     show = (args.eval_visualize_episodes > 0)
     color_fg, color_bg = env_color_map[args.env_alias]
     next_animation = []
@@ -24,6 +25,7 @@ def default_eval(agent, env, eval_history, args):
                 episode, eval_history, env, val=True, write=False
             )
             (step_type, reward, discount, state), done = env.reset(), False
+            board = state["board"]
             episode += 1
             if show:
                 animation = np.stack(next_animation)
@@ -33,8 +35,7 @@ def default_eval(agent, env, eval_history, args):
                 show = (args.eval_visualize_episodes > len(episodes_to_show))
             if eval_over:
                 break
-
-        action = agent.act(state)
+        action = agent.act(board)
         step_type, reward, discount, successor = env.step(action)
 
         done = step_type.value == 2
