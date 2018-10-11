@@ -22,7 +22,7 @@ core:
     alias: EV
     type: int
     default: 4
-    help: "Number of episodes from the evaluation to visualize in tensorboard (default: 5)"
+    help: "Number of episodes from the evaluation to visualize in tensorboard (default: 4)"
   discount:
     alias: D
     type: float
