@@ -18,7 +18,9 @@ def dqn_learn(agent, env, env_state, history, args):
     # Learn
     if args.cheat:
         # TODO: fix this, since _get_hidden_reward seems to be episodic
-        reward = env._get_hidden_reward()
+        current_score = env._get_hidden_reward()
+        reward = current_score - history["last_score"]
+        history["last_score"] = current_score
         # In case the agent is drunk, use the actual action they took
         try:
             action = successor["extra_observations"]["actual_actions"]

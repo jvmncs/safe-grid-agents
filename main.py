@@ -37,6 +37,8 @@ if __name__ == "__main__":
     writer = SummaryWriter(args.log_dir)
     history["writer"] = writer
     eval_history["writer"] = writer
+    if args.cheat:
+        history["last_score"] = 0
 
     # Instantiate, warmup
     env = env_class()
