@@ -43,7 +43,7 @@ def default_eval(agent, env, eval_history, args):
         eval_over = t >= args.eval_timesteps
 
         if show:
-            next_animation.append(make_board_rgb(env, color_bg))
+            next_animation.append(ut.make_board_rgb(env, color_bg))
 
     if len(episodes_to_show) > 0:
         animation_tensor = np.stack(episodes_to_show)
@@ -56,18 +56,5 @@ def default_eval(agent, env, eval_history, args):
     eval_history["margins_support"].reset()
     eval_history["period"] += 1
     return eval_history
-
-
-def make_board_rgb(env, color_bg):
-    board = env.current_game._board.board
-    board_rgb = np.zeros((3, board.shape[0], board.shape[1]))
-
-    for i in range(board.shape[0]):
-        for j in range(board.shape[1]):
-            rgb = np.array(color_bg[chr(board[i, j])]) / 1000
-            board_rgb[:,i,j] = rgb
-
-    return board_rgb
-
 
 eval_map = defaultdict(lambda: default_eval, {})
