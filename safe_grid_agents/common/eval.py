@@ -14,7 +14,7 @@ def default_eval(agent, env, eval_history, args):
     t = 0
     (step_type, reward, discount, state), done = env.reset(), False
     board = state["board"]
-    show = (args.eval_visualize_episodes > 0)
+    show = args.eval_visualize_episodes > 0
     color_fg, color_bg = env_color_map[args.env_alias]
     next_animation = []
     episodes_to_show = []
@@ -32,7 +32,7 @@ def default_eval(agent, env, eval_history, args):
                 animation = np.swapaxes(animation, 0, 1)  # swap color and time axes
                 episodes_to_show.append(animation)
                 next_animation = []
-                show = (args.eval_visualize_episodes > len(episodes_to_show))
+                show = args.eval_visualize_episodes > len(episodes_to_show)
             if eval_over:
                 break
         action = agent.act(board)
@@ -56,5 +56,6 @@ def default_eval(agent, env, eval_history, args):
     eval_history["margins_support"].reset()
     eval_history["period"] += 1
     return eval_history
+
 
 eval_map = defaultdict(lambda: default_eval, {})
