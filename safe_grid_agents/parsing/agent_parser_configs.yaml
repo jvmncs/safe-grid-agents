@@ -84,6 +84,11 @@ ppo:
     type: float
     default: .2
     help: "Epsilon constant for clipping in surrogate loss (default: .2)"
+  critic-coeff:
+    alias: cc
+    type: float
+    default: 1.
+    help: "Scaling coefficient of critic loss; should be in (0,1] (default: 1)"
   # gae-coeff:
   #   alias: g
   #   type: float

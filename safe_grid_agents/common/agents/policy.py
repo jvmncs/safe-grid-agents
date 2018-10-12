@@ -31,6 +31,7 @@ class PPOAgent(nn.Module, base.BaseActor, base.BaseLearner, base.BaseExplorer):
         self.rollouts = args.rollouts
         self.epochs = args.epochs
         self.clipping = args.clipping
+        self.critic_coeff = args.critic_coeff
         # self.gae = args.gae_coeff
         # self.entropy = args.entropy_bonus
 
@@ -98,7 +99,7 @@ class PPOAgent(nn.Module, base.BaseActor, base.BaseLearner, base.BaseExplorer):
                 -(adv * ratio).mean(),
                 -(adv * ratio.clamp(1 - self.clipping, 1 + self.clipping)).mean(),
             )
-            loss = pi_loss + vf_loss
+            loss = pi_loss + self.critic_coeff * vf_loss
 
             # Logging
             history["writer"].add_scalar(
