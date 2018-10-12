@@ -102,7 +102,7 @@ class PPOAgent(nn.Module, base.BaseActor, base.BaseLearner, base.BaseExplorer):
             loss = (
                 pi_loss
                 + self.critic_coeff * vf_loss
-                + self.entropy_bonus * policy_curr.entropy().mean()
+                - self.entropy_bonus * policy_curr.entropy().mean()
             )
 
             # Logging
