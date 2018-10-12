@@ -41,7 +41,7 @@ class PPOAgent(nn.Module, base.BaseActor, base.BaseLearner, base.BaseExplorer):
 
     def act(self, state) -> torch.Tensor:
         state_board = torch.tensor(
-            state["board"].flatten(),
+            state.flatten(),
             requires_grad=False,
             dtype=torch.float32,
             device=self.device,
