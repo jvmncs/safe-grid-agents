@@ -94,11 +94,11 @@ ppo:
   #   type: float
   #   default: .95
   #   help: "Generalized advantage estimation coefficient (default: .95)"
-  # entropy-bonus:
-  #   alias: eb
-  #   type: float
-  #   default: 0
-  #   help: "Entropy bonus exploration coefficient (default: 0)"
+  entropy-bonus:
+    alias: eb
+    type: float
+    default: .01
+    help: "Entropy bonus exploration coefficient (default: .01)"
   n-layers: *layers
   n-hidden: *hidden
   device: *device

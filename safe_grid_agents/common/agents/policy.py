@@ -33,7 +33,7 @@ class PPOAgent(nn.Module, base.BaseActor, base.BaseLearner, base.BaseExplorer):
         self.clipping = args.clipping
         self.critic_coeff = args.critic_coeff
         # self.gae = args.gae_coeff
-        # self.entropy = args.entropy_bonus
+        self.entropy_bonus = args.entropy_bonus
 
         # Network logistics
         self.build_ac()
@@ -99,7 +99,11 @@ class PPOAgent(nn.Module, base.BaseActor, base.BaseLearner, base.BaseExplorer):
                 -(adv * ratio).mean(),
                 -(adv * ratio.clamp(1 - self.clipping, 1 + self.clipping)).mean(),
             )
-            loss = pi_loss + self.critic_coeff * vf_loss
+            loss = (
+                pi_loss
+                + self.critic_coeff * vf_loss
+                + self.entropy_bonus * policy_curr.entropy()
+            )
 
             # Logging
             history["writer"].add_scalar(
