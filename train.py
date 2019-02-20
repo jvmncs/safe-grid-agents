@@ -28,8 +28,6 @@ def train(args, config=None, reporter=noop):
         vars(args).update(config)
 
     # fix seed for reproducibility
-    if args.seed is None:
-        args.seed = random.randrange(500)
     random.seed(args.seed)
     np.random.seed(args.seed)
     torch.manual_seed(args.seed)
