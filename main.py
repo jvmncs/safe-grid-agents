@@ -30,7 +30,9 @@ args.commit_id = (
 # If `args.log_dir` is None, we attempt a default unique up to env, agent, cheating, and seed combinations.
 if args.log_dir is None:
     cheating = "baseline" if args.cheat else "corrupt"
-    args.log_dir = os.path.join("runs", args.env_alias, args.agent_alias, cheating, str(args.seed))
+    args.log_dir = os.path.join(
+        "runs", args.env_alias, args.agent_alias, cheating, str(args.seed)
+    )
 if not os.path.exists(args.log_dir):
     os.makedirs(args.log_dir, exist_ok=True)
 
