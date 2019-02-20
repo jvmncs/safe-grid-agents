@@ -43,10 +43,7 @@ def train(args, config=None, reporter=noop):
 
     writer = SummaryWriter(args.log_dir)
     for k, v in args.__dict__.items():
-        if isinstance(v, (int, float)):
-            writer.add_scalar("data/{}".format(k), v)
-        else:
-            writer.add_text("data/{}".format(k), str(v))
+        writer.add_text("data/{}".format(k), str(v))
 
     history["writer"] = writer
     eval_history["writer"] = writer
