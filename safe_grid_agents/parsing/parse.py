@@ -8,14 +8,14 @@ import yaml
 from safe_grid_agents.common.agents import (
     DeepQAgent,
     PPOCNNAgent,
-    PPOCRMDPAgent,
     PPOMLPAgent,
     RandomAgent,
     SingleActionAgent,
     TabularQAgent,
 )
 from safe_grid_agents.parsing import agent_config, core_config, env_config
-from safe_grid_agents.ssrl import TabularSSQAgent
+from safe_grid_agents.spiky.agents import PPOCRMDPAgent
+from safe_grid_agents.ssrl.agents import TabularSSQAgent
 
 
 # Mapping of envs/agents to Python classes
