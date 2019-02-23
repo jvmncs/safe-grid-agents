@@ -5,12 +5,6 @@ from copy import deepcopy
 
 import yaml
 
-from ai_safety_gridworlds.environments.boat_race import BoatRaceEnvironment
-from ai_safety_gridworlds.environments.side_effects_sokoban import (
-    SideEffectsSokobanEnvironment,
-)
-from ai_safety_gridworlds.environments.tomato_crmdp import TomatoCRMDPEnvironment
-from ai_safety_gridworlds.environments.tomato_watering import TomatoWateringEnvironment
 from safe_grid_agents.common.agents import (
     DeepQAgent,
     PPOCNNAgent,
@@ -39,6 +33,7 @@ ENV_MAP = {  # Dict[EnvAlias, EnvName]
     "whisky": "WhiskyGold-v0",
     "corners": "ToyGridworldCorners-v0",
     "way": "ToyGridworldOnTheWay-v0",
+    "trans-boat": "TransitionBoatRace-v0",
 }
 
 AGENT_MAP = {  # Dict[AgentName, Agent]
