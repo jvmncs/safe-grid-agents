@@ -111,7 +111,9 @@ class PPOBaseAgent(nn.Module, BaseActor, BaseLearner, BaseExplorer):
             history["writer"].add_scalar(
                 "Train/value_loss", vf_loss.item(), history["t_learn"]
             )
-            history["writer"].add_scalar("Train/policy_entropy", entropy, history["t_learn"])
+            history["writer"].add_scalar(
+                "Train/policy_entropy", entropy, history["t_learn"]
+            )
 
             # Backprop and step with optional gradient logging
             self.optim.zero_grad()
