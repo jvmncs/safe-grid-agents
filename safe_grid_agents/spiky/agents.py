@@ -24,13 +24,27 @@ def d_toy_gridworlds(X, Y):
     return abs(X_pos_x - Y_pos_x) + abs(X_pos_y - Y_pos_y)
 
 
+def d_trans_boat(X, Y):
+    # FIXME
+    raise NotImplementedError
+    return d_toy_gridworlds(X, Y)
+
+
+ENV_TO_D = {
+    "corners": d_toy_gridworlds,
+    "way": d_toy_gridworlds,
+    "tomato-crmdp": d_tomato_crmdp,
+    "trans-boat": d_trans_boat,
+}
+
+
 class PPOCRMDPAgent(PPOCNNAgent):
     """PPO Agent for CRMDPs."""
 
     def __init__(self, env, args) -> None:
         super().__init__(env, args)
         self.states = dict()
-        self.d = d_toy_gridworlds
+        self.d = ENV_TO_D[args.env_alias]
         self.epsilon = 1e-3
         self.rllb = dict()
 
