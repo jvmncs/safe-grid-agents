@@ -26,8 +26,7 @@ def d_toy_gridworlds(X, Y):
 
 def d_trans_boat(X, Y):
     # FIXME
-    raise NotImplementedError
-    return d_toy_gridworlds(X, Y)
+    return d_toy_gridworlds(X[-1, ...], Y[-1, ...])
 
 
 ENV_TO_D = {
