@@ -138,7 +138,8 @@ class PPOCRMDPAgent(PPOCNNAgent):
             to_remove = [
                 state
                 for state in random.sample(
-                    self.states.keys(), len(self.states) - self.state_memory_cap / 2
+                    list(self.states.keys()),
+                    len(self.states) - self.state_memory_cap // 2,
                 )
                 if self.states[state][0]
             ]
